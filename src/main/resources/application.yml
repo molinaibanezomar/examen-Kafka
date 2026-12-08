@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: usgs-kafka-quakes
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:usgs-quakes-console-group}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: com.example.quakes.ingestion.EarthquakeEvent
+        spring.json.use.type.headers: false
+
+usgs:
+  feed:
+    url: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson
+    poll-interval-ms: 60000
+  kafka:
+    topic: usgs.earthquakes.all-hour
+    partitions: 3
+    replicas: 1
