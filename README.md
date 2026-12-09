@@ -22,3 +22,4 @@ Desde la raíz del proyecto:
 
 ```bash
 docker compose up -d
+<img width="1363" height="768" alt="examen_corriendo" src="https://github.com/user-attachments/assets/b8f1fa43-0e93-4f7d-8e1b-4becf93b7590" />
